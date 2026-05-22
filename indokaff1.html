@@ -144,6 +144,10 @@ h1{
   grid-column:1/-1;
 }
 
+a{
+  text-decoration:none;
+}
+
 </style>
 </head>
 
@@ -174,15 +178,41 @@ const data = {
 
   ultra: [
 
-    { title:"Parfum Ultra (IBK)", price:"Rp30.000", image:"parfum1.jpg", rating:"4.9" },
-    { title:"Parfum (MK)", price:"Rp30.000", image:"parfum2.jpg", rating:"4.8" }
+    { 
+      title:"Parfum Ultra (IBK)", 
+      price:"Rp30.000", 
+      image:"parfum1.jpg", 
+      rating:"4.9",
+      link:"ultra-ibk.html"
+    },
+
+    { 
+      title:"Parfum Ultra (MK)", 
+      price:"Rp30.000", 
+      image:"parfum2.jpg", 
+      rating:"4.8",
+      link:"ultra-mk.html"
+    }
     
   ],
 
   fresh: [
 
-    { title:"Parfum Fresh (IBK)", price:"Rp20.000", image:"parfum1.jpg", rating:"4.9" },
-    { title:"Parfum Fresh (MK)", price:"Rp20.000", image:"parfum2.jpg", rating:"4.8" }
+    { 
+      title:"Parfum Fresh (IBK)", 
+      price:"Rp20.000", 
+      image:"parfum1.jpg", 
+      rating:"4.9",
+      link:"fresh-ibk.html"
+    },
+
+    { 
+      title:"Parfum Fresh (MK)", 
+      price:"Rp20.000", 
+      image:"parfum2.jpg", 
+      rating:"4.8",
+      link:"fresh-mk.html"
+    }
    
   ],
 
@@ -211,7 +241,7 @@ const data = {
     { title:"Shampo Mobil Indokaff", price:"Rp13.000", image:"file_00000000f9fc71fa83e188f00c7fe324.png", rating:"4.8" }, 
     { title:"Softergen Indokaff", price:"Rp16.000", image:"file_00000000e6ec72079aff984eda09fb7f.png", rating:"4.8" }, 
     { title:"Sabun Cuci Piring Indokaff", price:"Rp13.000", image:"IMG-20260521-WA0014.jpg", rating:"4.8" }, 
-    { title:"Sabun Cuci Tangan Indokaff", price:"Rp13.000", image:"IMG-20260521-WA0010.jpg", rating:"4.8" }, 
+    { title:"Sabun Cuci Tangan Indokaff", price:"Rp13.000", image:"IMG-20260521-WA0010.jpg", rating:"4.8" }
 
   ]
 
@@ -242,7 +272,20 @@ function renderProducts(products){
 
       <div class="card">
 
-        <img src="${product.image}" alt="${product.title}">
+        ${
+          product.link
+          ?
+          `<a href="${product.link}">
+              <img src="${product.image}" alt="${product.title}">
+            </a>`
+          :
+          `<img 
+              src="${product.image}" 
+              alt="${product.title}"
+              onclick="buyProduct('${product.title}')"
+              style="cursor:pointer;"
+            >`
+        }
 
         <div class="info">
 
@@ -252,9 +295,17 @@ function renderProducts(products){
 
           <div class="rating">⭐ ${product.rating}</div>
 
-          <button class="buy-btn" onclick="buyProduct('${product.title}')">
-            Beli Sekarang
-          </button>
+          ${
+            product.link
+            ?
+            `<button class="buy-btn" onclick="window.location.href='${product.link}'">
+                Lihat Produk
+              </button>`
+            :
+            `<button class="buy-btn" onclick="buyProduct('${product.title}')">
+                Beli Sekarang
+              </button>`
+          }
 
         </div>
 
@@ -300,13 +351,6 @@ function buyProduct(productName){
 
 showCategory('ultra');
 
-</script>
-
-</body>
-</html>  
-        </div>
-      </div>
-    
 </script>
 
 </body>
