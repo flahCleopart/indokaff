@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Produk</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0f172a;
+  padding:20px;
+  color:white;
+}
+
+.container{
+  max-width:500px;
+  margin:auto;
+}
+
+.header{
+  background:#1e293b;
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.header img{
+  width:90px;
+  height:90px;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+.info h1{
+  color:#00ff99;
+  font-size:30px;
+}
+
+.info p{
+  margin-top:5px;
+  color:#cbd5e1;
+}
+
+.menu-title{
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.item{
+  background:#1e293b;
+  border:2px solid transparent;
+  border-radius:18px;
+  padding:18px;
+  cursor:pointer;
+  transition:0.3s;
+  text-align:center;
+}
+
+.item:hover{
+  transform:translateY(-5px);
+  border-color:#00ff99;
+  background:#243447;
+}
+
+.item h2{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.item p{
+  color:#94a3b8;
+  font-size:14px;
+}
+
+.item span{
+  display:inline-block;
+  margin-top:12px;
+  background:#00ff99;
+  color:black;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <img src="indokaff.jpg">
+
+    <div class="info">
+      <h1>INDOKAFF STORE</h1>
+      <p>Pilih produk favorit kamu</p>
+    </div>
+
+  </div>
+
+  <div class="menu-title">
+    Jenis Barang
+  </div>
+
+  <div class="grid">
+
+    <div class="item" onclick="kirimWA('Parfum Soft White')">
+      <h2>Parfum Pilux</h2>
+      <p>Rp20.000</p>
+      <span>Pesan</span>
+    </div>
+
+    <div class="item" onclick="kirimWA('Parfum B-Guest')">
+      <h2>Parfum Snoppy</h2>
+      <p>Rp20.000</p>
+      <span>Pesan</span>
+    </div>
+
+    <div class="item" onclick="kirimWA('Detergen Ultra Clean')">
+      <h2>Parfum Sweet</h2>
+      <p>Rp20.000</p>
+      <span>Pesan</span>
+    </div>
+
+    <div class="item" onclick="kirimWA('Softergen Premium')">
+      <h2>Parfum Navy</h2>
+      <p>Rp20.000</p>
+      <span>Pesan</span>
+    </div>
+
+    <div class="item" onclick="kirimWA('Fresh MK')">
+      <h2>Fresh MK</h2>
+      <p>Parfum laundry premium</p>
+      <span>Pesan</span>
+    </div>
+
+    <div class="item" onclick="kirimWA('Fresh IBK')">
+      <h2>Fresh IBK</h2>
+      <p>Wangi elegan</p>
+      <span>Pesan</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function kirimWA(namaProduk){
+
+  let nomor = "6281234567890";
+
+  let pesan = `Halo kak, saya ingin pesan ${namaProduk}`;
+
+  window.open(
+    `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`,
+    "_blank"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
